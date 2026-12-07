@@ -15,4 +15,3 @@ public interface OrdenDAO {
     void actualizar(OrdenJardineria orden);
     void eliminar(int id);
 }
-
