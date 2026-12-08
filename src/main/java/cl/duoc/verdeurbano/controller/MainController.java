@@ -23,6 +23,7 @@ import java.io.IOException;
 public class MainController {
 
     private static final String VISTA_REGISTRO = "/cl/duoc/verdeurbano/registro-view.fxml";
+    private static final String HOJA_ESTILOS = "/cl/duoc/verdeurbano/verdeurbano.css";
 
 
     @FXML
@@ -176,6 +177,7 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_REGISTRO));
             Scene escena = new Scene(loader.load());
+            escena.getStylesheets().add(getClass().getResource(HOJA_ESTILOS).toExternalForm());
             RegistroController controlador = loader.getController();
             controlador.setRepository(repository);
             controlador.setOrden(orden);
@@ -219,13 +221,19 @@ public class MainController {
     private void avisar(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION, mensaje, ButtonType.OK);
         alerta.setHeaderText(null);
+        aplicarEstilo(alerta);
         alerta.showAndWait();
     }
 
     private boolean confirmar(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje, ButtonType.OK, ButtonType.CANCEL);
         alerta.setHeaderText(null);
+        aplicarEstilo(alerta);
         return alerta.showAndWait().filter(b -> b == ButtonType.OK).isPresent();
+    }
+
+    private void aplicarEstilo(Alert alerta) {
+        alerta.getDialogPane().getStylesheets().add(getClass().getResource(HOJA_ESTILOS).toExternalForm());
     }
 
 
