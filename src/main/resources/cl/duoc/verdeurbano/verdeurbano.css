@@ -1,0 +1,200 @@
+/*valores reutilizables*/
+.root {
+    -verde-oscuro:  #1B5E20;
+    -verde-medio:   #2E7D32;
+    -verde-claro:   #66BB6A;
+    -verde-suave:   #C8E6C9;
+    -fondo:         #F1F8E9;
+    -tierra:        #6D4C41;
+    -rojo-error:    #C62828;
+    -texto:         #263238;
+
+    -fx-background-color: -fondo;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -texto;
+    -fx-accent: -verde-medio;          /* color de selección por defecto */
+    -fx-focus-color: -verde-claro;     /* anillo de foco */
+    -fx-faint-focus-color: transparent;
+}
+
+.label { /*todos los label tendran el color que viene del .root -texto*/
+    -fx-text-fill: -texto;
+}
+
+/*Encabezado ventana principal main*/
+.encabezado {
+    -fx-background-color: linear-gradient(to right, -verde-oscuro, -verde-medio);
+}
+.encabezado .titulo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.encabezado .subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: -verde-suave;
+}
+
+/*titulo del formulario main view*/
+.titulo-form {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -verde-oscuro;
+}
+/*titulo del formulario registro view*/
+.seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -tierra;
+    -fx-border-color: transparent transparent -verde-suave transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 6 0 2 0;
+    -fx-max-width: infinity;
+}
+
+/*botones estos cambios son en general para todos los botones*/
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: -verde-oscuro;
+    -fx-border-color: -verde-medio;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: -verde-suave;
+}
+.button:pressed {
+    -fx-background-color: -verde-claro;
+}
+/*estos cambios son de botones main view*/
+.button.boton-principal {
+    -fx-background-color: -verde-medio;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: -verde-medio;
+}
+.button.boton-principal:hover {
+    -fx-background-color: -verde-oscuro;
+}
+.button.boton-peligro {
+    -fx-text-fill: -rojo-error;
+    -fx-border-color: -rojo-error;
+}
+.button.boton-peligro:hover {
+    -fx-background-color: -rojo-error;
+    -fx-text-fill: white;
+}
+.button:disabled {
+    -fx-opacity: 0.45; /*avisa al usuario visualmente q el boton no se puede utilizar*/
+}
+
+/*campos de entrada de datos*/
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: -verde-claro;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+.text-field {
+    -fx-padding: 6 8 6 8;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -verde-medio;
+    -fx-border-width: 2;
+}
+
+/*los campos deshabilitados se ven apagados*/
+.text-field:disabled, .combo-box:disabled {
+    -fx-background-color: #E0E0E0;
+    -fx-border-color: #BDBDBD;
+    -fx-opacity: 0.7;
+}
+.combo-box .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: -verde-medio;
+    -fx-text-fill: white;
+}
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -verde-suave;
+    -fx-text-fill: -texto;
+}
+.check-box:selected .mark {
+    -fx-background-color: -verde-medio;
+}
+.check-box:selected .box {
+    -fx-border-color: -verde-medio;
+}
+
+/*tablas*/
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: -verde-claro;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.table-view .column-header-background {
+    -fx-background-color: -verde-oscuro;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: -verde-oscuro;
+    -fx-border-color: -verde-medio;
+    -fx-border-width: 0 1 0 0;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell:odd {
+    -fx-background-color: #F9FBE7;
+}
+.table-row-cell:even {
+    -fx-background-color: white;
+}
+.table-row-cell:hover {
+    -fx-background-color: -verde-suave;
+}
+.table-row-cell:selected {
+    -fx-background-color: -verde-medio;
+}
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+.table-cell {
+    -fx-padding: 5 8 5 8;
+}
+
+/*pie main view*/
+.pie {
+    -fx-background-color: -verde-suave;
+    -fx-border-color: -verde-claro transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.total {
+    -fx-font-weight: bold;
+    -fx-text-fill: -verde-oscuro;
+}
+
+/*main controller estados*/
+.estado-ok {
+    -fx-text-fill: -verde-oscuro;
+}
+.estado-error {
+    -fx-text-fill: -rojo-error;
+    -fx-font-weight: bold;
+}
+/*cuadros de confirmacion*/
+.dialog-pane {
+    -fx-background-color: -fondo;
+}
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: -fondo;
+}
+.dialog-pane .label {
+    -fx-text-fill: -texto;
+}
+
+
+
