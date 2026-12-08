@@ -16,6 +16,8 @@ public class HelloApplication extends Application {
         FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("main-view.fxml"));
         Scene scene = new Scene(loader.load());
 
+        scene.getStylesheets().add(HelloApplication.class.getResource("verdeurbano.css").toExternalForm());
+
         // El DAO llega al repository por constructor y el repository al controller
         VerdeUrbanoRepository repository = new VerdeUrbanoRepository(new OrdenMySqlDAO());
         MainController controller = loader.getController();
